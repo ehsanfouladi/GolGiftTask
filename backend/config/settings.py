@@ -55,7 +55,8 @@ THIRD_PARTY_APPS = [
 ]
 
 PROJECT_APPS = [
-    "accounts.apps.AccountsConfig"
+    "accounts.apps.AccountsConfig",
+    "order.apps.OrderConfig",
 ]
 
 INSTALLED_APPS = DJANGO_DEFAULT_APPS + THIRD_PARTY_APPS + PROJECT_APPS
