@@ -20,7 +20,6 @@ class CustomUserCreateSerializer(UserCreateSerializer):
 class CustomUserSerializer(UserSerializer):
     """User serializer showing email."""
 
-
     class Meta(UserSerializer.Meta):
         model = User
         fields = (
