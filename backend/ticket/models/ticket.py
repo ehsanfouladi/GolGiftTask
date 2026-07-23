@@ -73,6 +73,13 @@ class Ticket(TimeStampedUUIDModel):
         self.status = TicketStatus.PENDING
         return self
 
+    def mark_open(self):
+
+        if self.is_closed:
+            raise ValueError(_("This ticket is closed!"))
+        self.status = TicketStatus.OPEN
+        return self
+
     def save(self, *args, **kwargs):
         if not self.human_readable_id:
             self.human_readable_id = f"TCK-{self.id.hex[:8].upper()}"

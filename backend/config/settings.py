@@ -52,6 +52,7 @@ THIRD_PARTY_APPS = ["rest_framework", "djoser", "drf_spectacular", "corsheaders"
 PROJECT_APPS = [
     "accounts.apps.AccountsConfig",
     "order.apps.OrderConfig",
+    "ticket.apps.TicketConfig"
 ]
 
 INSTALLED_APPS = DJANGO_DEFAULT_APPS + THIRD_PARTY_APPS + PROJECT_APPS
@@ -174,7 +175,7 @@ AUTH_COOKIE_ENFORCE_CSRF = env.bool("AUTH_COOKIE_ENFORCE_CSRF", default=False)
 
 
 REST_FRAMEWORK = {
-    # "DEFAULT_PAGINATION_CLASS": "core.pagination.StandardPagination",
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "accounts.authentication.CookieJWTAuthentication",
