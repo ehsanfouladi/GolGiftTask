@@ -47,12 +47,7 @@ DJANGO_DEFAULT_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 ]
-THIRD_PARTY_APPS = [
-    "rest_framework",
-    "djoser",
-    "drf_spectacular",
-    "corsheaders"
-]
+THIRD_PARTY_APPS = ["rest_framework", "djoser", "drf_spectacular", "corsheaders"]
 
 PROJECT_APPS = [
     "accounts.apps.AccountsConfig",
@@ -210,5 +205,10 @@ CORS_ALLOW_ALL_ORIGINS = env.bool("CORS_ALLOW_ALL_ORIGINS", default=False)  # no
 if not CORS_ALLOW_ALL_ORIGINS:
     CORS_ALLOWED_ORIGINS = env.list(  # noqa: F405
         "CORS_ALLOWED_ORIGINS",
-        default=["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5173", "http://localhost:8000"],
+        default=[
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:5173",
+            "http://localhost:8000",
+        ],
     )
