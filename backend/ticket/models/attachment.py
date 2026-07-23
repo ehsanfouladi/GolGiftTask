@@ -1,6 +1,7 @@
 import os
 import uuid
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from core.models import TimeStampedUUIDModel
 from ticket.models.message import TicketMessage
 from ticket.validators import validate_image_size, validate_image_type
@@ -30,3 +31,9 @@ class Attachment(TimeStampedUUIDModel):
     
     class Meta:
         verbose_name = _("Attachment")
+        verbose_name_plural = _("Attachments")
+        ordering = ["created_at"]
+        
+    def __str__(self):
+        return self.original_filename
+    
