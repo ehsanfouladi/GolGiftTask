@@ -29,6 +29,7 @@ class TicketListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Ticket
         fields = [
+            "id",
             "human_readable_id",
             "order",
             "status",

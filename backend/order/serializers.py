@@ -5,7 +5,7 @@ from order.models import Order, Driver, Shipment
 class OrderListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Order
-        fields = ["id", "human_readable_id", "status"]
+        fields = ["id", "human_readable_id", "status",]
 
 
 class DriverSerializer(serializers.ModelSerializer):
