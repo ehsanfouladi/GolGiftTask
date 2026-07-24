@@ -47,16 +47,12 @@ DJANGO_DEFAULT_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 ]
-THIRD_PARTY_APPS = [
-    "rest_framework",
-    "djoser",
-    "drf_spectacular",
-    "corsheaders"
-]
+THIRD_PARTY_APPS = ["rest_framework", "djoser", "drf_spectacular", "corsheaders"]
 
 PROJECT_APPS = [
     "accounts.apps.AccountsConfig",
     "order.apps.OrderConfig",
+    "ticket.apps.TicketConfig",
 ]
 
 INSTALLED_APPS = DJANGO_DEFAULT_APPS + THIRD_PARTY_APPS + PROJECT_APPS
@@ -179,7 +175,7 @@ AUTH_COOKIE_ENFORCE_CSRF = env.bool("AUTH_COOKIE_ENFORCE_CSRF", default=False)
 
 
 REST_FRAMEWORK = {
-    # "DEFAULT_PAGINATION_CLASS": "core.pagination.StandardPagination",
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "accounts.authentication.CookieJWTAuthentication",
@@ -210,5 +206,17 @@ CORS_ALLOW_ALL_ORIGINS = env.bool("CORS_ALLOW_ALL_ORIGINS", default=False)  # no
 if not CORS_ALLOW_ALL_ORIGINS:
     CORS_ALLOWED_ORIGINS = env.list(  # noqa: F405
         "CORS_ALLOWED_ORIGINS",
-        default=["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5173", "http://localhost:8000"],
+        default=[
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:5173",
+            "http://localhost:8000",
+        ],
     )
+
+
+TASKS = {
+    "default": {
+        "BACKEND": "django.tasks.backends.immediate.ImmediateBackend",
+    }
+}
