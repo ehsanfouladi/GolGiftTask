@@ -23,7 +23,7 @@ const TicketCreateForm = ({orderId}:{orderId:string}) => {
         mutationFn: createTicket,
         onSuccess:(ticket)=>{
             router.push(
-                `/dashboard/ticket/${ticket.human_readable_id}`
+                `/dashboard/ticket/${ticket.id}`
             );
         }
     });
@@ -38,6 +38,14 @@ const TicketCreateForm = ({orderId}:{orderId:string}) => {
 
     }
     return (
+    <div>
+        <div>
+    Creating ticket for order:
+
+    <strong>
+        {orderId}
+    </strong>
+    </div>
     <form onSubmit={handleSubmit(submit)} className="space-y-4">
         <textarea
             {...register("body")}
@@ -58,6 +66,7 @@ const TicketCreateForm = ({orderId}:{orderId:string}) => {
 
         </button>
     </form>
+    </div>
   )
 }
 

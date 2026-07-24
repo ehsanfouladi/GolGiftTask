@@ -1,4 +1,6 @@
 import { Order } from "@/types/order";
+import Link from "next/link";
+
 
 interface Props {
     order: Order;
@@ -11,7 +13,13 @@ const OrderCard = ({order,}:Props)=>{
                 {order.human_readable_id}
             </h2>
 
-            <p>{order.status}</p>
+            <p>Status: {order.status}</p>
+            <Link
+                href={`/dashboard/orders/${order.id}/ticket/create`}
+                className="mt-3 inline-block rounded bg-blue-600 px-4 py-2 text-white"
+            >
+                Open Ticket 
+            </Link>
         </div>
     )
 }
