@@ -46,7 +46,7 @@ class Order(TimeStampedUUIDModel):
             self.human_readable_id = (
                 f"ORD-{timezone.now():%Y%m%d}-{str(self.id).split("-")[0].upper()}"
             )
-        return super().save(**args, **kwargs)
+        return super().save(*args, **kwargs)
 
     @property
     def is_reopenable(self):

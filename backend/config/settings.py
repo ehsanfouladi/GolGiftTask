@@ -52,7 +52,7 @@ THIRD_PARTY_APPS = ["rest_framework", "djoser", "drf_spectacular", "corsheaders"
 PROJECT_APPS = [
     "accounts.apps.AccountsConfig",
     "order.apps.OrderConfig",
-    "ticket.apps.TicketConfig"
+    "ticket.apps.TicketConfig",
 ]
 
 INSTALLED_APPS = DJANGO_DEFAULT_APPS + THIRD_PARTY_APPS + PROJECT_APPS
@@ -213,3 +213,10 @@ if not CORS_ALLOW_ALL_ORIGINS:
             "http://localhost:8000",
         ],
     )
+
+
+TASKS = {
+    "default": {
+        "BACKEND": "django.tasks.backends.immediate.ImmediateBackend",
+    }
+}

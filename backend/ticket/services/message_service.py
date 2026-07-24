@@ -3,7 +3,7 @@ from accounts.models import User
 from ticket.enums import SenderType
 from django.core.files.uploadedfile import UploadedFile
 from django.utils import timezone
-from ticket.services import NotificationService
+from ticket.services.notification_service import NotificationService
 from django.db import transaction
 
 

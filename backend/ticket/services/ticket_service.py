@@ -12,16 +12,14 @@ from order.enums import OrderStatus
 class TicketService:
     @classmethod
     def _validate_initial_message(
-        cls,
-        *,
-        order: Order,
-        body: str,
-        attachments: list[UploadedFile] | None
+        cls, *, order: Order, body: str, attachments: list[UploadedFile] | None
     ) -> None:
         if not body.strip():
             raise ValidationError(_("Cannot create ticket with empty message!"))
         if order.status == OrderStatus.DELIVERED and not attachments:
-            raise ValidationError(_("Tickets for delivered order must include attachments"))
+            raise ValidationError(
+                _("Tickets for delivered order must include attachments")
+            )
 
     @classmethod
     @transaction.atomic
@@ -31,17 +29,11 @@ class TicketService:
         customer: User,
         order: Order,
         body: str,
-        attachments: list[UploadedFile] | None = None
+        attachments: list[UploadedFile] | None = None,
     ) -> Ticket:
-        cls._validate_initial_message(
-            order=order,
-            body=body,
-            attachments=attachments
-        )
+        cls._validate_initial_message(order=order, body=body, attachments=attachments)
         if order.customer != customer:
-            raise ValidationError(
-                _("This order does not belong to this customer")
-            )
+            raise ValidationError(_("This order does not belong to this customer"))
         ticket = Ticket.objects.filter(order=order).first()
         if ticket:
             if ticket.is_closed:
@@ -57,10 +49,7 @@ class TicketService:
                 order=order,
             )
         MessageService.send_customer_message(
-            ticket=ticket,
-            author=customer,
-            body=body,
-            attachments=attachments
+            ticket=ticket, author=customer, body=body, attachments=attachments
         )
         return ticket
 
@@ -68,12 +57,7 @@ class TicketService:
     @transaction.atomic
     def close_ticket(cls, *, ticket: Ticket) -> Ticket:
         ticket.close()
-        ticket.save(
-            update_fields=[
-                "status",
-                "closed_at"
-            ]
-        )
+        ticket.save(update_fields=["status", "closed_at"])
         return ticket
 
     @classmethod
@@ -82,11 +66,9 @@ class TicketService:
         cls,
         *,
         ticket: Ticket,
-            ) -> Ticket:
+    ) -> Ticket:
         if not ticket.can_be_reopened:
-            raise ValidationError(
-                _("This ticket can no longer be reopened")
-            )
+            raise ValidationError(_("This ticket can no longer be reopened"))
         ticket.reopen()
         ticket.save(
             update_fields=[
