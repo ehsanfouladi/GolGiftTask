@@ -1,3 +1,6 @@
+"use client";
+
+
 import { login } from '@/lib/auth';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
@@ -77,10 +80,10 @@ const LoginForm = () => {
             type='submit'
             disabled={mutation.isPending}
             className='w-full rounded bg-blue-600 py-2 text-white disabled:opacity-50'
-        />
+        >Submit</button>
         {mutation.isError && (
             <p className="mt-4 text-red-600">
-                Invalid email or password.
+                {(mutation.error as any)?.response?.data?.detail ?? "Login Failed"}
             </p>
         )}
 
