@@ -4,6 +4,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getOrders } from "@/lib/orders";
 import OrderCard from "@/components/OrderCard";
+import Link from "next/link";
 
 
 
@@ -20,7 +21,7 @@ const OrderList = () => {
         return <p>Loading ...</p>;
     }
     return (
-        <div className="space-y-4">
+        <div className="flex flex-wrap gap-6 max-w-full" >
             {orders?.map(order => (
                 <OrderCard
                     key={order.id}

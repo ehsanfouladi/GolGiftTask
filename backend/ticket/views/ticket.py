@@ -56,7 +56,7 @@ class TicketViewSet(ModelViewSet):
             context=self.get_serializer_context(),
         )
 
-        return Response({output_serializer.data}, status=status.HTTP_201_CREATED)
+        return Response(output_serializer.data, status=status.HTTP_201_CREATED)
 
     @action(detail=True, methods=["post"])
     def close(self, request, pk=None):

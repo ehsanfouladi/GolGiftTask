@@ -16,10 +16,10 @@ class TicketService:
     ) -> None:
         if not body.strip():
             raise ValidationError(_("Cannot create ticket with empty message!"))
-        if order.status == OrderStatus.DELIVERED and not attachments:
-            raise ValidationError(
-                _("Tickets for delivered order must include attachments")
-            )
+        # if order.status == OrderStatus.DELIVERED and not attachments:
+        #     raise ValidationError(
+        #         _("Tickets for delivered order must include attachments")
+        #     )
 
     @classmethod
     @transaction.atomic

@@ -1,6 +1,6 @@
 from core.models import TimeStampedUUIDModel
 from django.db import models
-from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
+from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 
 
 class UserManager(BaseUserManager):
@@ -24,7 +24,7 @@ class UserManager(BaseUserManager):
         return user
 
 
-class User(AbstractBaseUser, TimeStampedUUIDModel):
+class User(AbstractBaseUser, TimeStampedUUIDModel, PermissionsMixin):
     """Custom user model that supports email instead of usernames."""
 
     email = models.EmailField(max_length=255, unique=True)
@@ -33,6 +33,7 @@ class User(AbstractBaseUser, TimeStampedUUIDModel):
     last_name = models.CharField(max_length=255)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
+    is_superuser = models.BooleanField(default=False)
     phone_number = models.CharField(max_length=20, blank=True, null=True)
 
     def get_full_name(self):

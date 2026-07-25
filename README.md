@@ -13,5 +13,8 @@ The thechnical assessment task for fulstack developer
 | Friday | 11:00| 14:15 |
 | Friday | 15:45| 17:00 |
 | Friday | 18:45| 20:46|
-| Friday | 23:50| 20:46|
+| Saturday | 13:00| 14:15|
+| Saturday | 15:00| |
+
+
 

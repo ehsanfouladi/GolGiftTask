@@ -43,6 +43,7 @@ class AttachmentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Attachment
         fields = (
+            "id",
             "file",
             "original_filename",
         )
@@ -59,6 +60,7 @@ class MessageSerializer(serializers.ModelSerializer):
     class Meta:
         model = TicketMessage
         fields = [
+            "id",
             "author_name",
             "sender_type",
             "body",

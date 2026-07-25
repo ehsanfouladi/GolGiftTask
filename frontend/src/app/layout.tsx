@@ -28,10 +28,12 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full p-8">
+        <div className="container px-8">
           <QueryProvider>
             {children}
           </QueryProvider>
+          </div>
         </body>
     </html>
   );

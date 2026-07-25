@@ -5,13 +5,13 @@ import OrderList from "./orders-list";
 const OrderPage = () => {
 
   return (
-    <main className='p-8'>
+    <div>
         <h1 className='text-2xl font-bold mb- 6'>
             My Orders
         </h1>
 
         <OrderList />
-    </main>
+    </div>
   )
 }
 

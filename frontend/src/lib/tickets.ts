@@ -10,8 +10,14 @@ interface CreateTicketPayload {
 
 export async function getTickets(): Promise<Ticket[]> {
     const response = await api.get("/tickets/");
+    return response.data.results;
+}
+
+export async function getTicket(id: string): Promise<Ticket> {
+    const response = await api.get(`/tickets/${id}`);
     return response.data;
 }
+
 
 export async function createTicket(
     payload: CreateTicketPayload

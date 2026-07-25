@@ -1,4 +1,5 @@
 import TicketCreateForm from "./ticket-create-form";
+import TicketHistory from "./TicketHistory";
 
 
 
@@ -10,7 +11,9 @@ const CreateTicketPage = async ({
     const { id } = await params;
 
     return (
-        <TicketCreateForm orderId={id}/>
+        <>
+            <TicketCreateForm orderId={id}/>
+        </>
     );
 };
 
