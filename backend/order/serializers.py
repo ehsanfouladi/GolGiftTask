@@ -3,9 +3,28 @@ from order.models import Order, Driver, Shipment
 
 
 class OrderListSerializer(serializers.ModelSerializer):
+    
+    has_ticket = serializers.SerializerMethodField(read_only=True)
+    ticket_status = serializers.SerializerMethodField(read_only=True)
+    
+    
     class Meta:
         model = Order
-        fields = ["id", "human_readable_id", "status",]
+        fields = ["id", "human_readable_id", "status", "has_ticket", "ticket_status"]
+        
+    def get_has_ticket(self, obj):
+        try:
+            if obj.ticket:
+                return True
+        except Exception:
+            return False
+    
+    def get_ticket_status(self, obj):
+        try:
+            if obj.ticket:
+                return obj.ticket.status
+        except Exception:
+            return None
 
 
 class DriverSerializer(serializers.ModelSerializer):
