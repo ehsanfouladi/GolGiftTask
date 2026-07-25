@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, ReactNode } from "react";
 import { useMe } from "@/hooks/use-me";
+import LogoutButton from "@/components/LogoutButton";
 
 interface Props {
     children: ReactNode;
@@ -35,7 +36,11 @@ const AuthGuard = ({ children }: Props) => {
         return null;
     }
 
-    return <>{children}</>;
+    return (
+    <>
+
+        {children}
+    </>);
 }
 
 export default AuthGuard;

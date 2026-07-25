@@ -8,7 +8,7 @@ class OrderListSerializer(serializers.ModelSerializer):
     ticket_status = serializers.SerializerMethodField(read_only=True)
     
     
-    
+
     class Meta:
         model = Order
         fields = ["id", "human_readable_id", "status", "has_ticket", "ticket_status"]
@@ -53,10 +53,11 @@ class ShipmentSerializer(serializers.ModelSerializer):
 class OrderDetailSerializer(serializers.ModelSerializer):
     shipment = ShipmentSerializer(read_only=True)
     ticket_id = serializers.SerializerMethodField(read_only=True)
+    has_ticket = serializers.SerializerMethodField(read_only=True)
     
     class Meta:
         model = Order
-        fields = ["id", "human_readable_id", "status", "shipment", "ticket_id"]
+        fields = ["id", "human_readable_id", "status", "shipment", "has_ticket", "ticket_id"]
     
     def get_ticket_id(self, obj):
         try:
@@ -64,3 +65,10 @@ class OrderDetailSerializer(serializers.ModelSerializer):
                 return obj.ticket.id
         except Exception:
             return None
+        
+    def get_has_ticket(self, obj):
+            try:
+                if obj.ticket:
+                    return True
+            except Exception:
+                return False

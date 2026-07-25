@@ -1,5 +1,5 @@
 import React from 'react'
-import OrderList from "./orders-list";
+import OrderList from "../../../components/OrderList";
 
 
 const OrderPage = () => {

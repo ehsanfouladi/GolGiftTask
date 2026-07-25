@@ -35,16 +35,16 @@ const TicketCreateForm = ({ orderId }: Props) => {
     // const router = useRouter();
     
 	const { register, handleSubmit } = useForm<FormData>();
-    const queryClient = useQueryClient()
+	const router = useRouter()
 
 	const mutation = useMutation({
-		mutationFn: createTicket,
-		onSuccess: () => {
-    queryClient.invalidateQueries({
-      queryKey: ["order", orderId],
+        mutationFn: createTicket,
+        onSuccess:(ticket)=>{
+            router.push(
+                `/dashboard/tickets/${ticket.id}`
+            );
+        }
     });
-  },
-	});
 
 	const {
 		data: order,
@@ -225,7 +225,7 @@ const plate = order?.shipment?.driver;
 						<Button
 							type="submit"
 							disabled={mutation.isPending}
-							className="min-w-40 rounded-xl">
+							className="min-w-35 rounded-xl">
 							{mutation.isPending ? (
 								<>
 									<Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -234,7 +234,7 @@ const plate = order?.shipment?.driver;
 							) : (
 								<>
 									<Send className="mr-2 h-4 w-4" />
-									Create Ticket
+									submit
 								</>
 							)}
 						</Button>

@@ -1,38 +1,72 @@
-import axios from "axios";
+import axios, {
+  AxiosError,
+  InternalAxiosRequestConfig,
+} from "axios";
+import { toast } from "sonner";
+
+interface RetryRequestConfig extends InternalAxiosRequestConfig {
+  _retry?: boolean;
+}
 
 export const api = axios.create({
-    baseURL:
-    process.env.NEXT_PUBLIC_API_URL ||
+  baseURL:
+    process.env.NEXT_PUBLIC_API_URL ??
     "http://localhost:8000/api",
-    withCredentials: true,
+  withCredentials: true,
 });
 
-let isRefreshing = false;
+let refreshPromise: Promise<void> | null = null;
+
+async function refreshAccessToken() {
+  if (!refreshPromise) {
+    refreshPromise = api
+      .post("/auth/refresh/")
+      .then(() => undefined)
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+
+  return refreshPromise;
+}
 
 api.interceptors.response.use(
-    response => response,
+  (response) => response,
 
-    async error => {
-        const originalRequest = error.config;
+  async (error: AxiosError) => {
+    const originalRequest = error.config as RetryRequestConfig;
 
-        if (
-            error.response?.status === 401 &&
-            !originalRequest._retry
-        ){
-            originalRequest._retry = true;
+    if (
+      error.response?.status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !originalRequest.url?.includes("/auth/login") &&
+      !originalRequest.url?.includes("/auth/refresh")
+    ) {
+      originalRequest._retry = true;
 
-            if(!isRefreshing){
-                isRefreshing = true;
-
-                try {
-                    await api.post("/auth/refresh/");
-                } finally {
-                    isRefreshing = false;
-                }
-            }
-            return api(originalRequest);
-        }
-        return Promise.reject(error)
+      try {
+        await refreshAccessToken();
+        return api(originalRequest);
+      } catch {
+        window.location.href = "/login";
+        return Promise.reject(error);
+      }
     }
 
+    // Show a toast unless explicitly disabled
+    if (!originalRequest?.headers?.["x-silent"]) {
+      const data = error.response?.data as
+        | { detail?: string; message?: string }
+        | undefined;
+
+      toast.error(
+        data?.detail ??
+          data?.message ??
+          "Something went wrong. Please try again."
+      );
+    }
+
+    return Promise.reject(error);
+  }
 );

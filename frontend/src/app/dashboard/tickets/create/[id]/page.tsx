@@ -1,6 +1,4 @@
-import TicketCreateForm from "./ticket-create-form";
-import TicketHistory from "./TicketHistory";
-
+import TicketCreateForm from "@/components/TicketCreateForm";
 
 
 const CreateTicketPage = async ({

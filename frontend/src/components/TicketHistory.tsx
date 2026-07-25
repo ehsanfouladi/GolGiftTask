@@ -1,20 +1,14 @@
 "use client";
 
-import { getTicket } from "@/lib/tickets";
-import { useQuery } from "@tanstack/react-query";
-
 import Image from "next/image";
 
 import {
-  Card,
   CardContent,
-  CardHeader,
-  CardTitle,
   CardDescription,
+  CardTitle,
 } from "@/components/ui/card";
 
 import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
 
 import {
   User,
@@ -22,8 +16,10 @@ import {
   Paperclip,
 } from "lucide-react";
 
+import { Ticket } from "@/types/ticket";
+
 type TicketHistoryProps = {
-  ticketId: string;
+  ticket: Ticket;
 };
 
 const statusColor: Record<string, string> = {
@@ -35,44 +31,20 @@ const statusColor: Record<string, string> = {
 const formatDate = (date: string) =>
   new Date(date).toLocaleString();
 
-const TicketHistory = ({ ticketId }: TicketHistoryProps) => {
-  const {
-    data: ticket,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["ticket", ticketId],
-    queryFn: () => getTicket(ticketId),
-  });
-
-  if (isLoading) {
-    return (
-      <Card className="rounded-2xl">
-        <CardContent className="space-y-4 p-6">
-          <Skeleton className="h-5 w-40" />
-          <Skeleton className="h-28 w-full" />
-          <Skeleton className="h-28 w-full" />
-        </CardContent>
-      </Card>
-    );
-  }
-
-  if (error || !ticket) {
-    return (
-      <Card className="rounded-2xl">
-        <CardContent className="p-8 text-center text-muted-foreground">
-          Unable to load ticket history.
-        </CardContent>
-      </Card>
-    );
-  }
-
+export default function TicketHistory({
+  ticket,
+}: TicketHistoryProps) {
   return (
-    <div className="mx-auto w-full shadow-sm border-t-0">
-      <div className=" bg-gradient-to-r from-primary/5 to-transparent px-4 pt-0">
+    <div className="mx-auto w-full border-t-0 shadow-sm">
+
+      <div className="bg-gradient-to-r from-primary/5 to-transparent px-4 pt-0">
+
         <div className="flex items-center justify-between">
+
           <div>
-            <CardTitle>{ticket.human_readable_id}</CardTitle>
+            <CardTitle>
+              {ticket.human_readable_id}
+            </CardTitle>
 
             <CardDescription>
               Conversation history
@@ -87,10 +59,13 @@ const TicketHistory = ({ ticketId }: TicketHistoryProps) => {
           >
             {ticket.status}
           </Badge>
+
         </div>
+
       </div>
 
       <CardContent className="space-y-5 p-6">
+
         {ticket.messages.length === 0 && (
           <p className="text-center text-sm text-muted-foreground">
             No messages yet.
@@ -118,6 +93,7 @@ const TicketHistory = ({ ticketId }: TicketHistoryProps) => {
                 }`}
               >
                 <div className="mb-3 flex items-center gap-2">
+
                   <div
                     className={`flex h-8 w-8 items-center justify-center rounded-full ${
                       isCustomer
@@ -133,6 +109,7 @@ const TicketHistory = ({ ticketId }: TicketHistoryProps) => {
                   </div>
 
                   <div>
+
                     <p className="text-sm font-semibold">
                       {isCustomer
                         ? message.author_name
@@ -146,23 +123,33 @@ const TicketHistory = ({ ticketId }: TicketHistoryProps) => {
                           : "text-primary-foreground/70"
                       }`}
                     >
-                      {formatDate(message.created_at)}
+                      {formatDate(
+                        message.created_at
+                      )}
                     </p>
+
                   </div>
+
                 </div>
 
                 <p className="whitespace-pre-wrap text-sm leading-6">
                   {message.body}
                 </p>
 
-                {message.attachments?.length > 0 && (
+                {message.attachments.length >
+                  0 && (
                   <div className="mt-4">
+
                     <div className="mb-3 flex items-center gap-2 text-sm">
+
                       <Paperclip className="h-4 w-4" />
+
                       Attachments
+
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+
                       {message.attachments.map(
                         (attachment) => (
                           <a
@@ -176,22 +163,24 @@ const TicketHistory = ({ ticketId }: TicketHistoryProps) => {
                               alt="Attachment"
                               width={200}
                               height={150}
-                              className="rounded-xl border object-cover transition hover:opacity-90"
                               unoptimized
+                              className="rounded-xl border object-cover transition hover:opacity-90"
                             />
                           </a>
                         )
                       )}
+
                     </div>
+
                   </div>
                 )}
+
               </div>
             </div>
           );
         })}
+
       </CardContent>
     </div>
   );
-};
-
-export default TicketHistory;
+}

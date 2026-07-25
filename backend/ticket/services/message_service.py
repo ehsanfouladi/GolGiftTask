@@ -62,7 +62,7 @@ class MessageService:
             ]
         )
 
-        NotificationService.notify_customer(message)
+        NotificationService.notify_customer(message.ticket)
 
         return message
 
@@ -92,5 +92,5 @@ class MessageService:
             ]
         )
 
-        NotificationService.notify_customer(message)
+        NotificationService.notify_customer(message.ticket)
         return message

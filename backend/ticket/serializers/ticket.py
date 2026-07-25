@@ -44,12 +44,14 @@ class TicketDetailSerializer(serializers.ModelSerializer):
         many=True,
         read_only=True,
     )
-    order = serializers.CharField(source="order.human_readable_id", read_only=True)
+    order_human = serializers.CharField(source="order.human_readable_id", read_only=True)
 
     class Meta:
         model = Ticket
         fields = [
+            "id",
             "human_readable_id",
+            "order_human",
             "order",
             "status",
             "last_message_at",

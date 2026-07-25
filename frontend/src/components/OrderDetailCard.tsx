@@ -64,8 +64,8 @@ export default function OrderDetailCard({ id }: OrderDetailCardProps) {
 
 	const plate = order?.shipment?.driver;
 
-const toPersianDigits = (value: string | number | undefined | null) =>
-    String(value ?? "").replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+	const toPersianDigits = (value: string | number | undefined | null) =>
+		String(value ?? "").replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 
 	const plateNumber = `${toPersianDigits(plate?.plate_suffix)} ${
 		plate?.plate_letter ?? ""
@@ -87,21 +87,28 @@ const toPersianDigits = (value: string | number | undefined | null) =>
 					</div>
 
 					<div className="grid">
-                        <Badge
-						className={`rounded-full px-4 py-2 text-sm capitalize ${
-							statusColors[order.status] ??
-							"bg-secondary text-secondary-foreground"
-						}`}>
-						<CheckCircle2 className="mr-2 h-4 w-4" />
-						{order.status}
-					</Badge>
-                    
-					<Link
-						href={`/dashboard/orders/${order.id}/ticket/create`}
-						className="mt-1 inline-block rounded-full bg-blue-600 px-3 text-center  text-white">
-						{order?.has_ticket ? "Open Ticket" : "Create Ticket"}
-					</Link>
-                    </div>
+						<Badge
+							className={`rounded-full px-4 py-2 text-sm capitalize ${
+								statusColors[order.status] ??
+								"bg-secondary text-secondary-foreground"
+							}`}>
+							<CheckCircle2 className="mr-2 h-4 w-4" />
+							{order.status}
+						</Badge>
+						{order?.has_ticket ? (
+							<Link
+								href={`/dashboard/tickets/${order.ticket_id}`}
+								className="mt-1 inline-block rounded-full bg-blue-600 px-3 text-center  text-white">
+								Open Ticket
+							</Link>
+						) : (
+							<Link
+								href={`/dashboard/tickets/create/${order.id}`}
+								className="mt-1 inline-block rounded-full bg-blue-600 px-3 text-center  text-white">
+								Create Ticket
+							</Link>
+						)}
+					</div>
 				</div>
 			</CardHeader>
 
