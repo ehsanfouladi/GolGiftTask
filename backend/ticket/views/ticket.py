@@ -20,7 +20,7 @@ class TicketViewSet(ModelViewSet):
     queryset = Ticket.objects.select_related(
         "customer",
         "order",
-    )
+    ).prefetch_related("messages")
 
     permission_classes = [
         IsAuthenticated,

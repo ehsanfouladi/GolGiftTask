@@ -48,26 +48,27 @@ const TicketList = () => {
 								}`}>
 								{ticket.status}
 							</span>
+							{ticket?.unanswered_message_count > 0 && (
+								<span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">
+									{ticket.unanswered_message_count} unanswered
+								</span>
+							)}
 						</div>
-
+						<p className="mt-1 text-sm text-gray-500">
+							Customer: {ticket.customer_name}
+						</p>
 						<p className="mt-1 text-sm text-gray-500">Order: {ticket.order}</p>
 					</div>
-					{ticket.last_message_at ? (
-						<div className="ml-4 text-right">
-							<p className="text-sm text-gray-900">
-								{new Date(ticket.last_message_at).toLocaleDateString()}
-							</p>
+					<div className="mt-2 text-xs text-gray-500">
+						<p>Created: {new Date(ticket.created_at).toLocaleString()}</p>
 
-							<p className="text-xs text-gray-500">
-								{new Date(ticket.last_message_at).toLocaleTimeString([], {
-									hour: "2-digit",
-									minute: "2-digit",
-								})}
-							</p>
-						</div>
-					) : (
-						<p className="text-xs text-gray-400">No messages yet</p>
-					)}
+						<p>
+							Last message:{" "}
+							{ticket.last_message_at
+								? new Date(ticket.last_message_at).toLocaleString()
+								: "No messages yet"}
+						</p>
+					</div>
 				</Link>
 			))}
 		</div>

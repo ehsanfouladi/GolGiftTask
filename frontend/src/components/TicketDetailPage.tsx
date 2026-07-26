@@ -3,7 +3,12 @@
 import { useForm } from "react-hook-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { getTicket, createTicketMessage, closeTicket } from "@/lib/tickets";
+import {
+	getTicket,
+	createTicketMessage,
+	closeTicket,
+	createTicket,
+} from "@/lib/tickets";
 import { getOrder } from "@/lib/orders";
 
 import TicketHistory from "./TicketHistory";
@@ -33,7 +38,6 @@ import {
 	User,
 	XCircle,
 } from "lucide-react";
-
 
 interface Props {
 	ticketId: string;
@@ -112,7 +116,28 @@ export default function TicketDetailPage({ ticketId }: Props) {
 		},
 	});
 
+	const reopenMutation = useMutation({
+		mutationFn: createTicket,
+
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: ["ticket", ticketId],
+			});
+
+			reset();
+		},
+	});
+
 	const submit = (data: FormData) => {
+		if (order && ticket?.status === "closed") {
+			reopenMutation.mutate({
+				order: order.id,
+				body: data.body,
+				attachments: Array.from(data.attachments ?? []),
+			});
+			return;
+		}
+
 		mutation.mutate({
 			ticketId,
 			body: data.body,
@@ -129,6 +154,7 @@ export default function TicketDetailPage({ ticketId }: Props) {
 			});
 		},
 	});
+
 	if (ticketLoading || orderLoading) {
 		return <div>Loading...</div>;
 	}
@@ -168,7 +194,7 @@ export default function TicketDetailPage({ ticketId }: Props) {
 
 						{ticket.status !== "closed" && (
 							<Button
-              className={"cursor-pointer"}
+								className={"cursor-pointer"}
 								variant="destructive"
 								size="sm"
 								disabled={closeMutation.isPending}
@@ -268,19 +294,35 @@ export default function TicketDetailPage({ ticketId }: Props) {
 						<Input multiple type="file" {...register("attachments")} />
 					)}
 
-					<Button disabled={mutation.isPending} type="submit">
-						{mutation.isPending ? (
-							<>
-								<Loader2 className="mr-2 h-4 w-4 animate-spin" />
-								Sending...
-							</>
-						) : (
-							<>
-								<Send className="mr-2 h-4 w-4" />
-								Send
-							</>
-						)}
-					</Button>
+					{ticket.status === "closed" && ticket.can_be_reopened ? (
+						<Button disabled={mutation.isPending} type="submit">
+							{mutation.isPending ? (
+								<>
+									<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+									Sending...
+								</>
+							) : (
+								<>
+									<Send className="mr-2 h-4 w-4" />
+									Re-open
+								</>
+							)}
+						</Button>
+					) : (
+						<Button disabled={mutation.isPending} type="submit">
+							{mutation.isPending ? (
+								<>
+									<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+									Sending...
+								</>
+							) : (
+								<>
+									<Send className="mr-2 h-4 w-4" />
+									Send
+								</>
+							)}
+						</Button>
+					)}
 				</form>
 			</CardContent>
 		</Card>
