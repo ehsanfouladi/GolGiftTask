@@ -33,7 +33,7 @@ if env_file.exists():
 SECRET_KEY = "django-insecure-jwu_0d@z=+i*((g4p48=e@&*(&6ej#m@@wx!ojy$!)h+mhe@4z"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ["*"]
 
@@ -135,6 +135,11 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
@@ -213,6 +218,7 @@ if not CORS_ALLOW_ALL_ORIGINS:
             "http://127.0.0.1:3000",
             "http://localhost:5173",
             "http://localhost:8000",
+            "http://localhost",
         ],
     )
 
@@ -225,4 +231,5 @@ TASKS = {
 
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:3000",
+    "http://localhost",
 ]

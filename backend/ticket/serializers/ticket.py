@@ -1,4 +1,3 @@
-
 from django.db.models import Count, OuterRef, Q, Subquery
 from ticket.models import TicketMessage
 from ticket.enums import SenderType
@@ -48,30 +47,28 @@ class TicketListSerializer(serializers.ModelSerializer):
 
     def get_unanswered_message_count(self, obj):
         last_support_message = (
-            obj.messages
-            .filter(sender_type=SenderType.SUPPORT)
+            obj.messages.filter(sender_type=SenderType.SUPPORT)
             .order_by("-created_at")
             .first()
         )
 
-        queryset = obj.messages.filter(
-            sender_type=SenderType.CUSTOMER
-        )
+        queryset = obj.messages.filter(sender_type=SenderType.CUSTOMER)
 
         if last_support_message:
-            queryset = queryset.filter(
-                created_at__gt=last_support_message.created_at
-            )
+            queryset = queryset.filter(created_at__gt=last_support_message.created_at)
 
         return queryset.count()
-    
+
+
 class TicketDetailSerializer(serializers.ModelSerializer):
 
     messages = MessageSerializer(
         many=True,
         read_only=True,
     )
-    order_human = serializers.CharField(source="order.human_readable_id", read_only=True)
+    order_human = serializers.CharField(
+        source="order.human_readable_id", read_only=True
+    )
 
     class Meta:
         model = Ticket
@@ -84,5 +81,6 @@ class TicketDetailSerializer(serializers.ModelSerializer):
             "last_message_at",
             "created_at",
             "messages",
-            "can_be_reopened"
+            "can_be_reopened",
+            "last_customer_activity",
         ]

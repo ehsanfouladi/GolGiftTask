@@ -6,6 +6,7 @@ from core.models import TimeStampedUUIDModel
 from order.models import Order
 from ticket.enums import TicketStatus
 from rest_framework.exceptions import ValidationError
+
 User = get_user_model()
 
 
@@ -61,7 +62,7 @@ class Ticket(TimeStampedUUIDModel):
 
     def reopen(self):
         if not self.is_closed:
-            raise ValidationError({"detail":_("Only closed tickets can be reopened!")})
+            raise ValidationError({"detail": _("Only closed tickets can be reopened!")})
         self.status = TicketStatus.OPEN
         self.closed_at = None
         self.reopened_count += 1

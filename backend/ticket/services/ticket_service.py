@@ -15,7 +15,9 @@ class TicketService:
         cls, *, order: Order, body: str, attachments: list[UploadedFile] | None
     ) -> None:
         if not body.strip():
-            raise ValidationError({"detail":_("Cannot create ticket with empty message!")})
+            raise ValidationError(
+                {"detail": _("Cannot create ticket with empty message!")}
+            )
         # if order.status == OrderStatus.DELIVERED and not attachments:
         #     raise ValidationError(
         #         _("Tickets for delivered order must include attachments")
@@ -33,13 +35,15 @@ class TicketService:
     ) -> Ticket:
         cls._validate_initial_message(order=order, body=body, attachments=attachments)
         if order.customer != customer:
-            raise ValidationError({"detail":_("This order does not belong to this customer")})
+            raise ValidationError(
+                {"detail": _("This order does not belong to this customer")}
+            )
         ticket = Ticket.objects.filter(order=order).first()
         if ticket:
             if ticket.is_closed:
                 if not ticket.can_be_reopened:
                     raise ValidationError(
-                        {"detail":_("This ticket is closed and cannot be reopened")}
+                        {"detail": _("This ticket is closed and cannot be reopened")}
                     )
                 cls.reopen_ticket(ticket=ticket)
 
@@ -68,7 +72,9 @@ class TicketService:
         ticket: Ticket,
     ) -> Ticket:
         if not ticket.can_be_reopened:
-            raise ValidationError({"detail":_("This ticket can no longer be reopened")})
+            raise ValidationError(
+                {"detail": _("This ticket can no longer be reopened")}
+            )
         ticket.reopen()
         ticket.save(
             update_fields=[

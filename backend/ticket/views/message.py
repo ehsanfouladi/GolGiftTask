@@ -5,6 +5,8 @@ from ticket.serializers import (
     SupportMessageCreateSerializer,
     MessageSerializer,
 )
+import traceback
+# from rest_framework.views import APIView
 from django.shortcuts import get_object_or_404
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -32,6 +34,8 @@ class MessageCreateAPIView(CreateAPIView):
         return context
 
     def create(self, request, *args, **kwargs):
+        print("FILES:", request.FILES)
+        print("DATA:", request.data)
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
@@ -41,3 +45,10 @@ class MessageCreateAPIView(CreateAPIView):
             MessageSerializer(message).data,
             status=status.HTTP_201_CREATED,
         )
+
+    def dispatch(self, request, *args, **kwargs):
+        try:
+            return super().dispatch(request, *args, **kwargs)
+        except Exception:
+            traceback.print_exc()
+            raise

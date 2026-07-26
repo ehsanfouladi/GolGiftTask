@@ -88,7 +88,8 @@ class TicketAdmin(admin.ModelAdmin):
             colors.get(obj.status, "#6b7280"),
             obj.get_status_display(),
         )
-        
+
+
 @admin.register(TicketMessage)
 class TicketMessageAdmin(admin.ModelAdmin):
     list_display = (
@@ -129,7 +130,8 @@ class TicketMessageAdmin(admin.ModelAdmin):
         if len(obj.body) <= 80:
             return obj.body
         return obj.body[:80] + "..."
-    
+
+
 @admin.register(Attachment)
 class AttachmentAdmin(admin.ModelAdmin):
     list_display = (

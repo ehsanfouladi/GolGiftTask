@@ -81,6 +81,7 @@ class OrderAdmin(admin.ModelAdmin):
             return obj.shipment.driver.full_name
         return "-"
 
+
 @admin.register(Shipment)
 class ShipmentAdmin(admin.ModelAdmin):
     list_display = (
@@ -113,7 +114,8 @@ class ShipmentAdmin(admin.ModelAdmin):
     @admin.display(description="Order")
     def order_link(self, obj):
         return getattr(obj.order, "human_readable_id", "-")
-    
+
+
 @admin.register(Driver)
 class DriverAdmin(admin.ModelAdmin):
     list_display = (
