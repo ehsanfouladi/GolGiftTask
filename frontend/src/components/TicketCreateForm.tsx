@@ -1,10 +1,10 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery} from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
-import { createTicket, getTicket } from "@/lib/tickets";
+import { createTicket } from "@/lib/tickets";
 
 import {
 	Card,
@@ -19,9 +19,21 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 
-import { Bike, CheckCircle2, Clock3, Hash, Loader2, Package, Paperclip, Phone, Send, User, XCircle } from "lucide-react";
+import {
+	Bike,
+	CheckCircle2,
+	Clock3,
+	Hash,
+	Loader2,
+	Package,
+	Paperclip,
+	Phone,
+	Send,
+	User,
+	XCircle,
+} from "lucide-react";
 import { getOrder } from "@/lib/orders";
-import TicketHistory from "./TicketHistory";
+// import TicketHistory from "./TicketHistory";
 
 interface FormData {
 	body: string;
@@ -31,26 +43,30 @@ interface FormData {
 interface Props {
 	orderId: string;
 }
+
+
+type InfoRowProps = {
+	icon: React.ReactNode;
+	label: string;
+	value?: React.ReactNode;
+};
+
 const TicketCreateForm = ({ orderId }: Props) => {
-    // const router = useRouter();
-    
+	// const router = useRouter();
+
 	const { register, handleSubmit } = useForm<FormData>();
-	const router = useRouter()
+	const router = useRouter();
 
 	const mutation = useMutation({
-        mutationFn: createTicket,
-        onSuccess:(ticket)=>{
-            router.push(
-                `/dashboard/tickets/${ticket.id}`
-            );
-        }
-    });
+		mutationFn: createTicket,
+		onSuccess: (ticket) => {
+			router.push(`/dashboard/tickets/${ticket.id}`);
+		},
+	});
 
 	const {
 		data: order,
-		isLoading,
-		error,
-	} = useQuery({
+		} = useQuery({
 		queryKey: ["order", orderId],
 		queryFn: () => getOrder(orderId),
 	});
@@ -63,79 +79,80 @@ const TicketCreateForm = ({ orderId }: Props) => {
 		});
 	};
 
-
-const statusConfig: Record<
-	string,
-	{
-		color: string;
-		icon: React.ReactNode;
-	}
-> = {
-	delivered: {
-		color: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
-		icon: <CheckCircle2 className="h-4 w-4" />,
-	},
-	pending: {
-		color: "bg-amber-500/10 text-amber-600 border-amber-200",
-		icon: <Clock3 className="h-4 w-4" />,
-	},
-	cancelled: {
-		color: "bg-rose-500/10 text-rose-600 border-rose-200",
-		icon: <XCircle className="h-4 w-4" />,
-	},
-};
-const toPersianDigits = (value: string | number | undefined | null) =>
+	const statusConfig: Record<
+		string,
+		{
+			color: string;
+			icon: React.ReactNode;
+		}
+	> = {
+		delivered: {
+			color: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
+			icon: <CheckCircle2 className="h-4 w-4" />,
+		},
+		pending: {
+			color: "bg-amber-500/10 text-amber-600 border-amber-200",
+			icon: <Clock3 className="h-4 w-4" />,
+		},
+		cancelled: {
+			color: "bg-rose-500/10 text-rose-600 border-rose-200",
+			icon: <XCircle className="h-4 w-4" />,
+		},
+	};
+	const toPersianDigits = (value: string | number | undefined | null) =>
 		String(value ?? "").replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
-const plate = order?.shipment?.driver;
+	const plate = order?.shipment?.driver;
 	const plateNumber = `${toPersianDigits(plate?.plate_suffix)} ${
 		plate?.plate_letter ?? ""
 	} ${toPersianDigits(plate?.plate_prefix)} ایران ${toPersianDigits(
 		plate?.plate_region,
 	)}`;
 
-    const status = statusConfig[order?.status] ?? {
-            color: "bg-slate-100 text-slate-700 border-slate-200",
-            icon: <Package className="h-4 w-4" />,
-        };
+	const status = statusConfig[order!.status] ?? {
+		color: "bg-slate-100 text-slate-700 border-slate-200",
+		icon: <Package className="h-4 w-4" />,
+	};
 
 	return (
-        <>
-		<Card className="mx-auto max-w-3xl rounded-2xl border shadow-sm">
-			<CardHeader className=" bg-gradient-to-r from-primary/5 to-transparent mb-0 py-0">
-				<div className="flex items-center justify-between">
-					<div>
-						<CardTitle>Create Support Ticket</CardTitle>
+		<>
+			<Card className="mx-auto max-w-3xl rounded-2xl border shadow-sm">
+				<CardHeader className=" bg-linear-to-r from-primary/5 to-transparent mb-0 py-0">
+					<div className="flex items-center justify-between">
+						<div>
+							<CardTitle>Create Support Ticket</CardTitle>
 
-						<CardDescription className="mt-2">
-							{"Describe the issue you're experiencing with this order."}
-						</CardDescription>
+							<CardDescription className="mt-2">
+								{"Describe the issue you're experiencing with this order."}
+							</CardDescription>
+						</div>
+
+						<Badge variant="secondary" className="rounded-full px-3 py-1">
+							<Package className="mr-2 h-4 w-4" />
+							Order
+						</Badge>
 					</div>
 
-					<Badge variant="secondary" className="rounded-full px-3 py-1">
-						<Package className="mr-2 h-4 w-4" />
-						Order
-					</Badge>
-				</div>
+					<div className="mt-4 rounded-xl bg-muted/40 p-3 ">
+						<div className="justify-between flex">
+							<p className="text-xs uppercase tracking-wider text-muted-foreground">
+								Order ID
+							</p>
+							{order && (
+								<Badge
+									variant="outline"
+									className={`gap-1 rounded-full ${status.color}`}>
+									{status.icon}
+									<span className="capitalize">{order?.status}</span>
+								</Badge>
+							)}
+						</div>
 
-				<div className="mt-4 rounded-xl bg-muted/40 p-3 ">
-					<div className="justify-between flex">
-						<p className="text-xs uppercase tracking-wider text-muted-foreground">
-							Order ID
+						<p className="mt-1 font-mono text-sm font-medium break-all">
+							{order?.human_readable_id}
 						</p>
-					{order &&	<Badge
-							variant="outline"
-							className={`gap-1 rounded-full ${status.color}`}>
-							{status.icon}
-							<span className="capitalize">{order?.status}</span>
-						</Badge>}
 					</div>
-
-					<p className="mt-1 font-mono text-sm font-medium break-all">
-						{order?.human_readable_id}
-					</p>
-				</div>
-			</CardHeader>
-            {order?.status === "shipped" && (
+				</CardHeader>
+				{order?.status === "shipped" && (
 					<section className="rounded-2xl bg-muted/30 p-5">
 						<div className="mb-5 flex items-center gap-2">
 							<User className="h-5 w-5 text-primary" />
@@ -181,69 +198,68 @@ const plate = order?.shipment?.driver;
 						</div>
 					</section>
 				)}
-         { order?.ticket_id && <TicketHistory ticketId={order!.ticket_id} />}
+				{/* {order?.ticket_id && <TicketHistory ticketId={order!.ticket_id} />} */}
 
-			<CardContent className="pt-6">
-				<form onSubmit={handleSubmit(submit)} className="space-y-6">
-					{/* Description */}
+				<CardContent className="pt-6">
+					<form onSubmit={handleSubmit(submit)} className="space-y-6">
+						{/* Description */}
 
-					<div className="space-y-2">
-						<label className="text-sm font-medium">Describe your issue</label>
+						<div className="space-y-2">
+							<label className="text-sm font-medium">Describe your issue</label>
 
-						<Textarea
-							{...register("body", {
-								required: true,
-							})}
-							rows={6}
-							placeholder="Explain what happened, include any useful details..."
-							className="resize-none rounded-xl"
-						/>
-					</div>
+							<Textarea
+								{...register("body", {
+									required: true,
+								})}
+								rows={6}
+								placeholder="Explain what happened, include any useful details..."
+								className="resize-none rounded-xl"
+							/>
+						</div>
 
-					{/* Attachments */}
+						{/* Attachments */}
 
-					{order?.status &&
-						["shipped", "delivered"].includes(order?.status) && (
-							<div className="space-y-2">
-								<label className="text-sm font-medium">Attachments</label>
+						{order?.status &&
+							["shipped", "delivered"].includes(order?.status) && (
+								<div className="space-y-2">
+									<label className="text-sm font-medium">Attachments</label>
 
-								<div className="rounded-xl border border-dashed p-6">
-									<div className="mb-4 flex items-center gap-2 text-muted-foreground">
-										<Paperclip className="h-4 w-4" />
-										<span className="text-sm">
-											Upload screenshots or documents (optional)
-										</span>
+									<div className="rounded-xl border border-dashed p-6">
+										<div className="mb-4 flex items-center gap-2 text-muted-foreground">
+											<Paperclip className="h-4 w-4" />
+											<span className="text-sm">
+												Upload screenshots or documents (optional)
+											</span>
+										</div>
+
+										<Input type="file" multiple {...register("attachments")} />
 									</div>
-
-									<Input type="file" multiple {...register("attachments")} />
 								</div>
-							</div>
-						)}
-					{/* Footer */}
-
-					<div className="flex justify-end border-t pt-6">
-						<Button
-							type="submit"
-							disabled={mutation.isPending}
-							className="min-w-35 rounded-xl">
-							{mutation.isPending ? (
-								<>
-									<Loader2 className="mr-2 h-4 w-4 animate-spin" />
-									Creating...
-								</>
-							) : (
-								<>
-									<Send className="mr-2 h-4 w-4" />
-									submit
-								</>
 							)}
-						</Button>
-					</div>
-				</form>
-			</CardContent>
-		</Card>
-       
-        </>
+						{/* Footer */}
+
+						<div className="flex justify-end border-t pt-6">
+							<Button
+								type="submit"
+								disabled={mutation.isPending}
+								className="min-w-35 rounded-xl">
+								{mutation.isPending ? (
+									<>
+										<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+										Creating...
+									</>
+								) : (
+									<>
+										<Send className="mr-2 h-4 w-4" />
+										submit
+									</>
+								)}
+							</Button>
+						</div>
+					</form>
+				</CardContent>
+			</Card>
+		</>
 	);
 };
 function InfoRow({ icon, label, value }: InfoRowProps) {

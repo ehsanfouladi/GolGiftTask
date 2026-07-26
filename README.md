@@ -17,7 +17,8 @@ The thechnical assessment task for fulstack developer
 | Saturday | 15:00| 18:00 |
 | Saturday | 22:00| 23:59 |
 | Sunday | 0:40| 01:50 |
+| Sunday | 10:46|  |
 
-
+TODO: reopen tickets
 
 

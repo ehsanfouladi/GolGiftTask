@@ -1,12 +1,15 @@
 export interface Ticket {
   id: string;
   human_readable_id: string;
+  customer_name: string;
   order: string;
   order_human: string;
   status: string;
   last_message_at: string | null;
   created_at: string;
   messages: Message[];
+  can_be_reopened: boolean;
+  unanswered_message_count: number 
 }
 
 export interface Message {
