@@ -183,7 +183,10 @@ export default function TicketDetailPage({ ticketId }: Props) {
 					<div>
 						<CardTitle>{ticket.human_readable_id}</CardTitle>
 
-						<CardDescription>Support conversation</CardDescription>
+						<CardDescription>
+							Last Customer Activity:{" "}
+							{new Date(ticket.last_customer_activity).toLocaleString()}
+						</CardDescription>
 					</div>
 
 					<div className="flex items-center gap-2">
@@ -291,7 +294,7 @@ export default function TicketDetailPage({ ticketId }: Props) {
 					/>
 
 					{["shipped", "delivered"].includes(order.status) && (
-						<Input multiple type="file" {...register("attachments")} />
+						<Input multiple type="file"  accept="image/*" {...register("attachments")} />
 					)}
 
 					{ticket.status === "closed" && ticket.can_be_reopened ? (

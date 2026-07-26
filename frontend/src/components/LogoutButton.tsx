@@ -24,6 +24,7 @@ const queryClient = useQueryClient();
       variant="outline"
       onClick={() => mutation.mutate()}
       disabled={mutation.isPending}
+      className={"cursor-pointer"}
     >
       <LogOut className="mr-2 h-4 w-4" />
       {mutation.isPending ? "Logging out..." : "Logout"}

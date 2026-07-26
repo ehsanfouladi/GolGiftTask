@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, ReactNode } from "react";
 import { useMe } from "@/hooks/use-me";
 import LogoutButton from "@/components/LogoutButton";
+import Navbar from "@/components/Navbar";
 
 interface Props {
     children: ReactNode;
@@ -37,10 +38,13 @@ const AuthGuard = ({ children }: Props) => {
     }
 
     return (
-    <>
+        <>
+        {/* <Navbar /> */}
+    <main className="mx-auto max-w-7xl p-6">
 
         {children}
-    </>);
+    </main>
+        </>);
 }
 
 export default AuthGuard;

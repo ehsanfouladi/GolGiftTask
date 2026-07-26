@@ -45,7 +45,7 @@ const OrderCard = ({ order }: Props) => {
 		icon: <Package className="h-4 w-4" />,
 	};
 
-  const onCardClick = (order_id) => {
+  const onCardClick = () => {
     router.push(`/dashboard/orders/${order.id}`)
   }
 

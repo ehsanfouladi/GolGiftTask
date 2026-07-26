@@ -232,7 +232,7 @@ const TicketCreateForm = ({ orderId }: Props) => {
 											</span>
 										</div>
 
-										<Input type="file" multiple {...register("attachments")} />
+										<Input type="file" multiple accept="image/*" {...register("attachments")} />
 									</div>
 								</div>
 							)}

@@ -10,6 +10,7 @@ export interface Ticket {
   messages: Message[];
   can_be_reopened: boolean;
   unanswered_message_count: number 
+  last_customer_activity: string
 }
 
 export interface Message {

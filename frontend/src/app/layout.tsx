@@ -4,6 +4,7 @@ import QueryProvider from "@/providers/query-provider";
 import "./globals.css";
 import LogoutButton from "@/components/LogoutButton";
 import { Toaster } from "sonner";
+import Navbar from "@/components/Navbar";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -31,9 +32,10 @@ export default function RootLayout({
 			className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
 			<body className="min-h-full p-8">
 					<QueryProvider>
-						<header className="flex items-center justify-between  px-6 py-4">
-							<h1 className="text-xl font-semibold">Dashboard</h1>
-							<LogoutButton />
+						<header className="px-6 py-4">
+							<Navbar />
+							{/* <h1 className="text-xl font-semibold">Dashboard</h1>
+							<LogoutButton /> */}
 						</header>
 				<div className="container px-8">
 
