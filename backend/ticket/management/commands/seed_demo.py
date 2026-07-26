@@ -53,7 +53,8 @@ class Command(BaseCommand):
 
             driver = Driver.objects.create(
                 full_name=f"Driver {i}",
-                vehicle_type="Motorcycle",
+                phone_number=f"0900000000{i}",
+                vehicle_type="Toyota Corolla",
                 vehicle_color="Black",
                 plate_region=26,
                 plate_prefix=48 + i,

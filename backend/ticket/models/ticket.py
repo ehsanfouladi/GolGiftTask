@@ -5,6 +5,7 @@ from django.utils import timezone
 from core.models import TimeStampedUUIDModel
 from order.models import Order
 from ticket.enums import TicketStatus
+from rest_framework.exceptions import ValidationError
 
 User = get_user_model()
 
@@ -61,7 +62,7 @@ class Ticket(TimeStampedUUIDModel):
 
     def reopen(self):
         if not self.is_closed:
-            raise ValueError(_("Only closed tickets can be reopened!"))
+            raise ValidationError({"detail": _("Only closed tickets can be reopened!")})
         self.status = TicketStatus.OPEN
         self.closed_at = None
         self.reopened_count += 1
@@ -69,14 +70,14 @@ class Ticket(TimeStampedUUIDModel):
 
     def mark_pending(self):
         if self.is_closed:
-            raise ValueError(_("This ticket is closed!"))
+            raise ValidationError({"detail": _("This ticket is closed!")})
         self.status = TicketStatus.PENDING
         return self
 
     def mark_open(self):
 
         if self.is_closed:
-            raise ValueError(_("This ticket is closed!"))
+            raise ValidationError({"detail": _("This ticket is closed!")})
         self.status = TicketStatus.OPEN
         return self
 

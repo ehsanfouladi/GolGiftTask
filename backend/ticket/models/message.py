@@ -21,7 +21,7 @@ class TicketMessage(TimeStampedUUIDModel):
     class Meta:
         verbose_name = _("Ticket Message")
         verbose_name_plural = "Ticket Messages"
-        ordering = ["-created_at"]
+        ordering = ["created_at"]
         indexes = [
             models.Index(fields=("ticket", "created_at")),
             models.Index(fields=("sender_type",)),
